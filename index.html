@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz App — Interactive Knowledge Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-name">Quiz App</span>
+      </div>
+      <div class="top-meta" id="topMeta" hidden>
+        <span class="score-pill" id="liveScore">Score: 0</span>
+      </div>
+    </header>
+
+    <main class="stage" aria-live="polite">
+      <!-- Start Screen -->
+      <section class="card view-start" id="startView" aria-labelledby="startTitle">
+        <div class="start-badge" id="questionCountBadge">10 questions</div>
+        <h1 class="start-title" id="startTitle">Test your web &amp; tech instincts.</h1>
+        <p class="start-desc">
+          Answer one multiple-choice question at a time, get instant feedback with a brief explanation, and review your full breakdown at the end.
+        </p>
+
+        <div class="start-facts">
+          <div class="fact-item">
+            <span class="fact-label">Navigation</span>
+            <span class="fact-value">Auto-advances after feedback</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-label">Shortcuts</span>
+            <span class="fact-value">Keys A–D or 1–4</span>
+          </div>
+          <div class="fact-item" id="bestScoreFact" hidden>
+            <span class="fact-label">Personal best</span>
+            <span class="fact-value" id="bestScoreValue">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">
+            Start quiz
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Question Screen -->
+      <section class="card view-quiz" id="quizView" hidden aria-labelledby="questionText">
+        <div class="quiz-header">
+          <div class="progress-row">
+            <span class="question-counter" id="questionCounter">Question 1 of 10</span>
+            <span class="topic-tag" id="topicTag">Topic</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="10"
+            id="progressBar"
+          >
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+
+        <div class="options-list" id="optionsList" role="group" aria-label="Answer choices"></div>
+
+        <div class="feedback-banner" id="feedbackBanner" hidden role="status" aria-live="assertive">
+          <div class="feedback-content">
+            <div class="feedback-head">
+              <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
+              <strong class="feedback-title" id="feedbackTitle"></strong>
+            </div>
+            <p class="feedback-explanation" id="feedbackExplanation"></p>
+          </div>
+          <div class="auto-advance-track" aria-hidden="true">
+            <div class="auto-advance-bar" id="autoAdvanceBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Summary Screen -->
+      <section class="card view-summary" id="summaryView" hidden aria-labelledby="summaryTitle">
+        <div class="summary-hero">
+          <div class="score-ring" id="scoreRing">
+            <span class="score-big" id="finalScore">0</span>
+            <span class="score-total" id="finalTotal">/ 10</span>
+          </div>
+          <div class="summary-headline">
+            <h1 class="summary-title" id="summaryTitle">Quiz complete</h1>
+            <p class="summary-subtitle" id="summarySubtitle"></p>
+            <div class="summary-stats">
+              <span class="stat-chip stat-correct" id="correctCountChip">0 correct</span>
+              <span class="stat-chip stat-incorrect" id="incorrectCountChip">0 incorrect</span>
+              <span class="stat-chip stat-accuracy" id="accuracyChip">0% accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter question review">
+            <button
+              type="button"
+              class="filter-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              role="tab"
+              aria-selected="false"
+              data-filter="correct"
+            >
+              Correct
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              role="tab"
+              aria-selected="false"
+              data-filter="incorrect"
+            >
+              Incorrect
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="restartBtn">
+            Retake quiz
+          </button>
+        </div>
+
+        <ul class="review-list" id="reviewList"></ul>
+        <p class="review-empty" id="reviewEmpty" hidden>No answers match this filter.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
