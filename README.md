@@ -10,7 +10,7 @@ An interactive, zero-dependency multiple-choice **Quiz App** built with HTML5, C
 - **Automatic question navigation:** Smoothly advances to the next question after `1.7s` with a visual countdown indicator.
 - **Final score & personal best:** Calculates total score, accuracy percentage, and correct/incorrect counts, and persists your personal best in `localStorage`.
 - **Filterable answer summary:** Review every question with your selected answer vs. the correct answer, filtered by **All**, **Correct**, or **Incorrect**.
-- **Local question bank:** All questions and explanations live locally in `questions.js` with no backend or build step required.
+- **Local question bank:** Stores 32 general knowledge questions locally in `questions.js` and picks 10 random questions on every new attempt or retake with no backend or build step required.
 
 ## Tech Stack
 
@@ -24,8 +24,8 @@ An interactive, zero-dependency multiple-choice **Quiz App** built with HTML5, C
 .
 ├── index.html      # App markup (start, active quiz, and summary views)
 ├── styles.css      # Design tokens, layout, answer states, and responsive styles
-├── questions.js    # Locally stored question bank (window.QUIZ_QUESTIONS)
-├── app.js          # Quiz state machine, scoring, timer, and summary rendering
+├── questions.js    # Locally stored 32-question bank (window.QUIZ_QUESTIONS)
+├── app.js          # Quiz state machine, random 10-question draw, scoring, and summary
 └── README.md       # Project documentation
 ```
 
@@ -57,4 +57,4 @@ Edit `questions.js` to add, remove, or modify items in `window.QUIZ_QUESTIONS`. 
 }
 ```
 
-To adjust the auto-advance delay, update `AUTO_ADVANCE_MS` at the top of `app.js`.
+To adjust the auto-advance delay or number of questions per round, update `AUTO_ADVANCE_MS` or `QUIZ_SIZE` at the top of `app.js`.

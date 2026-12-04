@@ -1,11 +1,13 @@
 (() => {
   const AUTO_ADVANCE_MS = 1700;
+  const QUIZ_SIZE = 10;
   const BEST_SCORE_KEY = "quiz_app_best_score";
   const OPTION_LETTERS = ["A", "B", "C", "D"];
 
-  const questions = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
+  const allQuestions = Array.isArray(window.QUIZ_QUESTIONS) ? window.QUIZ_QUESTIONS : [];
 
   const state = {
+    activeQuestions: [],
     currentIndex: 0,
     score: 0,
     locked: false,
@@ -72,12 +74,22 @@
     }
   }
 
+  function pickRandomQuestions(pool, count) {
+    const copy = pool.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, Math.min(count, copy.length));
+  }
+
   function renderStartScreen() {
-    questionCountBadge.textContent = `${questions.length} questions`;
+    const roundSize = Math.min(QUIZ_SIZE, allQuestions.length);
+    questionCountBadge.textContent = `${roundSize} random questions (${allQuestions.length} in bank)`;
     const best = loadBestScore();
     if (best !== null) {
       bestScoreFact.hidden = false;
-      bestScoreValue.textContent = `${best} / ${questions.length}`;
+      bestScoreValue.textContent = `${best} / ${roundSize}`;
     } else {
       bestScoreFact.hidden = true;
     }
@@ -90,6 +102,7 @@
 
   function startQuiz() {
     clearTimeout(state.advanceTimer);
+    state.activeQuestions = pickRandomQuestions(allQuestions, QUIZ_SIZE);
     state.currentIndex = 0;
     state.score = 0;
     state.locked = false;
@@ -110,7 +123,8 @@
   }
 
   function renderQuestion() {
-    const item = questions[state.currentIndex];
+    const total = state.activeQuestions.length;
+    const item = state.activeQuestions[state.currentIndex];
     if (!item) {
       showSummary();
       return;
@@ -122,9 +136,9 @@
     autoAdvanceBar.style.animation = "none";
 
     const questionNumber = state.currentIndex + 1;
-    const progressPercent = Math.round((questionNumber / questions.length) * 100);
+    const progressPercent = Math.round((questionNumber / total) * 100);
 
-    questionCounter.textContent = `Question ${questionNumber} of ${questions.length}`;
+    questionCounter.textContent = `Question ${questionNumber} of ${total}`;
     topicTag.textContent = item.topic;
     progressBar.setAttribute("aria-valuenow", String(progressPercent));
     progressFill.style.width = `${progressPercent}%`;
@@ -157,7 +171,7 @@
 
   function handleAnswerSelection(selectedIndex) {
     if (state.locked) return;
-    const item = questions[state.currentIndex];
+    const item = state.activeQuestions[state.currentIndex];
     if (!item || selectedIndex < 0 || selectedIndex >= item.options.length) return;
 
     state.locked = true;
@@ -210,7 +224,7 @@
     clearTimeout(state.advanceTimer);
     state.advanceTimer = setTimeout(() => {
       state.currentIndex += 1;
-      if (state.currentIndex < questions.length) {
+      if (state.currentIndex < state.activeQuestions.length) {
         renderQuestion();
       } else {
         showSummary();
@@ -232,7 +246,7 @@
     topMeta.hidden = true;
     summaryView.hidden = false;
 
-    const total = questions.length;
+    const total = state.activeQuestions.length;
     const correctCount = state.score;
     const incorrectCount = total - correctCount;
     const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
