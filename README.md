@@ -49,9 +49,9 @@ Edit `questions.js` to add, remove, or modify items in `window.QUIZ_QUESTIONS`. 
 ```js
 {
   id: 1,
-  topic: "HTML5",
-  question: "Your question prompt here?",
-  options: ["Option A", "Option B", "Option C", "Option D"],
+  topic: "Space",
+  question: "Which planet is known as the Red Planet?",
+  options: ["Venus", "Mars", "Jupiter", "Saturn"],
   correctIndex: 1, // 0-based index of the correct option
   explanation: "Brief explanation shown immediately after answering."
 }
